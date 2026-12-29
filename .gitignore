@@ -1,0 +1,8 @@
+# secrets
+.env
+# virtual environment and caches
+venv/
+__pycache__/
+# generated data and reports (they can be rebuilt from the code)
+data/
+reports/

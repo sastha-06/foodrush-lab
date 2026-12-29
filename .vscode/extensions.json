@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "ms-python.python",
+    "ms-ossdata.vscode-pgsql",
+    "github.copilot-chat",
+    "bierner.markdown-mermaid",
+    "ms-vscode.live-server"
+  ]
+}

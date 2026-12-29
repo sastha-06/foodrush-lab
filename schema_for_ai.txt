@@ -1,0 +1,13 @@
+PostgreSQL database "foodrush" (food delivery app, Coimbatore and Tiruppur, orders from 1 to 21 December 2026)
+
+restaurants(restaurant_id PK, name, cuisine, city, area, rating, joined_on)
+customers(customer_id PK, name, city, area, segment ['Student','Professional','Family'], signup_date)
+riders(rider_id PK, name, vehicle ['Bike','EV Scooter','Bicycle'], joined_on)
+dishes(dish_id PK, restaurant_id FK -> restaurants, dish_name, category, is_veg, price)
+orders(order_id PK, customer_id FK -> customers, restaurant_id FK -> restaurants, rider_id FK -> riders (NULL if cancelled before pickup),
+       order_ts TIMESTAMP, status ['DELIVERED','CANCELLED'], payment_mode ['UPI','CARD','CASH'],
+       delivery_minutes INT (NULL if cancelled), customer_rating INT 1-5 (NULL if not rated))
+order_items(order_id FK -> orders, dish_id FK -> dishes, qty, unit_price)   -- PK (order_id, dish_id)
+VIEW order_totals: one row per order with all orders columns plus order_amount = SUM(qty * unit_price) and items = SUM(qty)
+
+Business rules: revenue counts DELIVERED orders only. Amounts are in Indian rupees.
